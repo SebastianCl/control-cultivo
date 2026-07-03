@@ -2,13 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { Plus, Pencil, Trash2, Sprout } from "lucide-react";
+import { Plus, Pencil, Sprout } from "lucide-react";
+import DeletePlantButton from "@/components/delete-plant-button";
 
 export const dynamic = "force-dynamic";
 import prisma from "@/lib/prisma";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   EVENT_TYPES,
@@ -71,9 +72,7 @@ export default async function PlantDetailPage({
           <Link href={`/plants/${id}/edit`} className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-1")}>
             <Pencil className="h-3 w-3" /> Editar
           </Link>
-          <Button size="sm" variant="destructive" className="gap-1">
-            <Trash2 className="h-3 w-3" /> Eliminar
-          </Button>
+          <DeletePlantButton plantId={id} plantName={plant.name} />
         </div>
       </div>
 
