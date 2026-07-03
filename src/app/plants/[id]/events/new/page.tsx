@@ -15,6 +15,11 @@ export default function NewEventPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [plantName, setPlantName] = useState("");
+  const [initialDate] = useState(() => {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 16);
+  });
 
   useEffect(() => {
     fetch(`/api/plants/${params.id}`)
@@ -23,11 +28,7 @@ export default function NewEventPage() {
       .catch(() => {});
   }, [params.id]);
 
-  function nowLocal() {
-    const d = new Date();
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    return d.toISOString().slice(0, 16);
-  }
+
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -134,7 +135,7 @@ export default function NewEventPage() {
                 name="occurredAt"
                 type="datetime-local"
                 required
-                defaultValue={nowLocal()}
+                defaultValue={initialDate}
               />
             </div>
 

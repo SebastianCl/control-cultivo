@@ -133,40 +133,56 @@ export default async function PlantDetailPage({
 
             <div className="space-y-3">
               {events.map((event) => (
-                <Card key={event.id} className="hover:shadow-lg ml-9 relative">
+                <Link
+                  key={event.id}
+                  href={`/plants/${id}/events/${event.id}`}
+                  className="block ml-9 relative group"
+                >
                   {/* Timeline dot */}
                   <div className="absolute -left-[calc(2.25rem+5px)] top-5 w-2.5 h-2.5 rounded-full bg-purple-500 border-2 border-white shadow-sm" />
 
-                  <CardContent className="py-4 flex flex-col sm:flex-row sm:items-start gap-3">
-                    <Badge
-                      className={`${getEventTypeColor(event.type)} text-white text-xs w-fit`}
-                    >
-                      {getEventTypeLabel(event.type)}
-                    </Badge>
-                    <div className="flex-1 space-y-1">
-                      {event.description && (
-                        <p className="text-sm">{event.description}</p>
-                      )}
-                      <p className="text-xs text-muted-foreground">
-                        {format(event.occurredAt, "dd MMM yyyy, HH:mm", {
-                          locale: es,
-                        })}
-                      </p>
-                      {event.images.length > 0 && (
-                        <div className="flex gap-2 mt-2">
-                          {event.images.map((img) => (
-                            <img
-                              key={img.id}
-                              src={img.path}
-                              alt=""
-                              className="w-16 h-16 object-cover rounded-xl border border-purple-100"
-                            />
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
+                  <Card className="group-hover:shadow-lg group-hover:border-purple-200 transition-all duration-200">
+                    <CardContent className="py-4 flex flex-col sm:flex-row sm:items-start gap-3">
+                      <Badge
+                        className={`${getEventTypeColor(event.type)} text-white text-xs w-fit`}
+                      >
+                        {getEventTypeLabel(event.type)}
+                      </Badge>
+                      <div className="flex-1 space-y-1">
+                        {event.description && (
+                          <p className="text-sm">{event.description}</p>
+                        )}
+                        <p className="text-xs text-muted-foreground">
+                          {format(event.occurredAt, "dd MMM yyyy, HH:mm", {
+                            locale: es,
+                          })}
+                        </p>
+                        {event.images.length > 0 && (
+                          <div className="flex items-center gap-2 mt-2">
+                            <div className="flex gap-2">
+                              {event.images.slice(0, 3).map((img) => (
+                                <img
+                                  key={img.id}
+                                  src={img.path}
+                                  alt=""
+                                  className="w-16 h-16 object-cover rounded-xl border border-purple-100"
+                                />
+                              ))}
+                            </div>
+                            {event.images.length > 3 && (
+                              <span className="text-xs text-muted-foreground">
+                                +{event.images.length - 3} más
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                      <span className="text-xs text-purple-400 group-hover:text-purple-600 transition-colors self-center">
+                        Ver detalle →
+                      </span>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
             </div>
           </div>
