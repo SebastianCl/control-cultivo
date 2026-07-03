@@ -62,7 +62,7 @@ export default function EventDetailPage() {
   if (fetching) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-purple-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-purple-500 dark:text-purple-400" />
       </div>
     );
   }
@@ -74,7 +74,7 @@ export default function EventDetailPage() {
       {/* Back button */}
       <Button
         variant="ghost"
-        className="gap-1.5 text-purple-700 hover:text-purple-900"
+        className="gap-1.5 text-purple-700 hover:text-purple-900 dark:text-purple-400 dark:hover:text-purple-200"
         onClick={() => router.push(`/plants/${params.id}`)}
       >
         <ArrowLeft className="h-4 w-4" />
@@ -90,7 +90,7 @@ export default function EventDetailPage() {
             >
               {getEventTypeLabel(event.type)}
             </Badge>
-            <CardTitle className="text-xl font-bold text-purple-800">
+            <CardTitle className="text-xl font-bold text-purple-800 dark:text-purple-200">
               Detalle del Evento
             </CardTitle>
           </div>
@@ -99,7 +99,7 @@ export default function EventDetailPage() {
           {/* Date */}
           <div className="flex items-start gap-3">
             <div className="icon-container mt-0.5">
-              <CalendarClock className="h-4 w-4 text-purple-600" />
+              <CalendarClock className="h-4 w-4 text-purple-600 dark:text-purple-300" />
             </div>
             <div>
               <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">
@@ -117,7 +117,7 @@ export default function EventDetailPage() {
           {event.description && (
             <div className="flex items-start gap-3">
               <div className="icon-container mt-0.5">
-                <FileText className="h-4 w-4 text-purple-600" />
+                <FileText className="h-4 w-4 text-purple-600 dark:text-purple-300" />
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">
@@ -135,7 +135,7 @@ export default function EventDetailPage() {
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <div className="icon-container">
-                  <ImageIcon className="h-4 w-4 text-purple-600" />
+                  <ImageIcon className="h-4 w-4 text-purple-600 dark:text-purple-300" />
                 </div>
                 <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">
                   Imágenes ({event.images.length})
@@ -146,7 +146,7 @@ export default function EventDetailPage() {
                   <button
                     key={img.id}
                     onClick={() => setLightboxIndex(idx)}
-                    className="group relative aspect-square overflow-hidden rounded-xl border border-purple-100 hover:border-purple-300 transition-all duration-200 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                    className="group relative aspect-square overflow-hidden rounded-xl border border-purple-100 dark:border-purple-800 hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-200 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
                   >
                     <img
                       src={img.path}

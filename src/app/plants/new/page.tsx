@@ -45,9 +45,9 @@ export default function NewPlantPage() {
         <CardHeader className="pb-2">
           <div className="flex items-center gap-3">
             <div className="icon-container">
-              <Sprout className="h-5 w-5 text-purple-600" />
+              <Sprout className="h-5 w-5 text-purple-600 dark:text-purple-300" />
             </div>
-            <CardTitle className="text-2xl font-bold text-purple-800">
+            <CardTitle className="text-2xl font-bold text-purple-800 dark:text-purple-200">
               Nueva Planta
             </CardTitle>
           </div>
@@ -56,7 +56,7 @@ export default function NewPlantPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="name" className="flex items-center gap-2">
-                <Sprout className="h-3.5 w-3.5 text-purple-500" />
+                <Sprout className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Nombre *
               </Label>
               <Input id="name" name="name" required placeholder="Ej: Tomate cherry" />
@@ -64,7 +64,7 @@ export default function NewPlantPage() {
 
             <div className="space-y-2">
               <Label htmlFor="variety" className="flex items-center gap-2">
-                <Tag className="h-3.5 w-3.5 text-purple-500" />
+                <Tag className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Variedad
               </Label>
               <Input id="variety" name="variety" placeholder="Ej: San Marzano" />
@@ -72,7 +72,7 @@ export default function NewPlantPage() {
 
             <div className="space-y-2">
               <Label htmlFor="plantedAt" className="flex items-center gap-2">
-                <CalendarDays className="h-3.5 w-3.5 text-purple-500" />
+                <CalendarDays className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Fecha de plantación *
               </Label>
               <Input
@@ -86,7 +86,7 @@ export default function NewPlantPage() {
 
             <div className="space-y-2">
               <Label htmlFor="notes" className="flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 text-purple-500" />
+                <FileText className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Notas
               </Label>
               <Textarea

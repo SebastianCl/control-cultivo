@@ -12,7 +12,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl bg-white/70 backdrop-blur-md py-4 text-sm text-card-foreground border border-white/40 shadow-[0_4px_24px_oklch(0.55_0.18_280/6%),0_1px_4px_oklch(0.55_0.18_280/4%)] transition-all duration-300 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
+        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl bg-white/70 dark:bg-white/5 backdrop-blur-md py-4 text-sm text-card-foreground border border-white/40 dark:border-white/8 shadow-[0_4px_24px_oklch(0.55_0.18_280/6%),0_1px_4px_oklch(0.55_0.18_280/4%)] dark:shadow-[0_4px_24px_oklch(0_0_0/20%),0_1px_4px_oklch(0_0_0/10%)] transition-all duration-300 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
         className
       )}
       {...props}

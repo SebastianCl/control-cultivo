@@ -27,7 +27,7 @@ export default async function PlantsPage({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between animate-fade-in-up">
-        <h1 className="text-2xl font-bold text-purple-800">Plantas</h1>
+        <h1 className="text-2xl font-bold text-purple-800 dark:text-purple-200">Plantas</h1>
         <Link href="/plants/new" className={cn(buttonVariants(), "gap-1.5")}>
           <Plus className="h-4 w-4" /> Nueva Planta
         </Link>
@@ -40,7 +40,7 @@ export default async function PlantsPage({
             "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
             !filter
               ? "bg-purple-600 text-white shadow-md shadow-purple-500/20"
-              : "bg-white/60 backdrop-blur-sm text-purple-700 hover:bg-purple-100/60 border border-purple-200/50"
+              : "bg-white/60 backdrop-blur-sm text-purple-700 hover:bg-purple-100/60 border border-purple-200/50 dark:bg-white/5 dark:text-purple-300 dark:hover:bg-purple-900/30 dark:border-purple-700/30"
           )}
         >
           Todas
@@ -51,7 +51,7 @@ export default async function PlantsPage({
             "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
             filter === "active"
               ? "bg-purple-600 text-white shadow-md shadow-purple-500/20"
-              : "bg-white/60 backdrop-blur-sm text-purple-700 hover:bg-purple-100/60 border border-purple-200/50"
+              : "bg-white/60 backdrop-blur-sm text-purple-700 hover:bg-purple-100/60 border border-purple-200/50 dark:bg-white/5 dark:text-purple-300 dark:hover:bg-purple-900/30 dark:border-purple-700/30"
           )}
         >
           Activas
@@ -62,7 +62,7 @@ export default async function PlantsPage({
             "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
             filter === "finished"
               ? "bg-purple-600 text-white shadow-md shadow-purple-500/20"
-              : "bg-white/60 backdrop-blur-sm text-purple-700 hover:bg-purple-100/60 border border-purple-200/50"
+              : "bg-white/60 backdrop-blur-sm text-purple-700 hover:bg-purple-100/60 border border-purple-200/50 dark:bg-white/5 dark:text-purple-300 dark:hover:bg-purple-900/30 dark:border-purple-700/30"
           )}
         >
           Finalizadas
@@ -72,7 +72,7 @@ export default async function PlantsPage({
       {plants.length === 0 ? (
         <div className="text-center py-16 animate-fade-in">
           <div className="icon-container mx-auto mb-4">
-            <Sprout className="h-5 w-5 text-purple-600" />
+            <Sprout className="h-5 w-5 text-purple-600 dark:text-purple-300" />
           </div>
           <p className="text-muted-foreground">No hay plantas registradas.</p>
         </div>
@@ -93,7 +93,7 @@ export default async function PlantsPage({
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="icon-container-sm">
-                        <Sprout className="h-4 w-4 text-purple-600" />
+                        <Sprout className="h-4 w-4 text-purple-600 dark:text-purple-300" />
                       </div>
                       <CardTitle className="text-base">{plant.name}</CardTitle>
                     </div>
@@ -112,7 +112,7 @@ export default async function PlantsPage({
                     Plantada:{" "}
                     {format(plant.plantedAt, "dd MMM yyyy", { locale: es })}
                   </p>
-                  <p className="text-purple-500 font-medium">{plant._count.events} eventos</p>
+                  <p className="text-purple-500 dark:text-purple-400 font-medium">{plant._count.events} eventos</p>
                 </CardContent>
               </Card>
             </Link>

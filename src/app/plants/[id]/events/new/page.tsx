@@ -76,10 +76,10 @@ export default function NewEventPage() {
         <CardHeader className="pb-2">
           <div className="flex items-center gap-3">
             <div className="icon-container">
-              <Sprout className="h-5 w-5 text-purple-600" />
+              <Sprout className="h-5 w-5 text-purple-600 dark:text-purple-300" />
             </div>
             <div>
-              <CardTitle className="text-2xl font-bold text-purple-800">
+              <CardTitle className="text-2xl font-bold text-purple-800 dark:text-purple-200">
                 Nuevo Evento
               </CardTitle>
               {plantName && (
@@ -94,14 +94,14 @@ export default function NewEventPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="type" className="flex items-center gap-2">
-                <ListChecks className="h-3.5 w-3.5 text-purple-500" />
+                <ListChecks className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Tipo de evento *
               </Label>
               <select
                 id="type"
                 name="type"
                 required
-                className="flex h-10 w-full rounded-xl border border-purple-200/60 bg-white/60 backdrop-blur-sm px-3 py-2 text-sm transition-all duration-200 outline-none focus-visible:border-purple-400 focus-visible:ring-3 focus-visible:ring-purple-500/20"
+                className="flex h-10 w-full rounded-xl border border-purple-200/60 bg-white/60 dark:bg-white/5 dark:border-white/10 backdrop-blur-sm px-3 py-2 text-sm transition-all duration-200 outline-none focus-visible:border-purple-400 focus-visible:ring-3 focus-visible:ring-purple-500/20"
               >
                 <option value="">Seleccionar...</option>
                 {EVENT_TYPES.map((t) => (
@@ -114,7 +114,7 @@ export default function NewEventPage() {
 
             <div className="space-y-2">
               <Label htmlFor="description" className="flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 text-purple-500" />
+                <FileText className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Descripción
               </Label>
               <Textarea
@@ -127,7 +127,7 @@ export default function NewEventPage() {
 
             <div className="space-y-2">
               <Label htmlFor="occurredAt" className="flex items-center gap-2">
-                <CalendarClock className="h-3.5 w-3.5 text-purple-500" />
+                <CalendarClock className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Fecha y hora *
               </Label>
               <Input
@@ -141,7 +141,7 @@ export default function NewEventPage() {
 
             <div className="space-y-2">
               <Label htmlFor="images" className="flex items-center gap-2">
-                <ImageIcon className="h-3.5 w-3.5 text-purple-500" />
+                <ImageIcon className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Imágenes
               </Label>
               <Input

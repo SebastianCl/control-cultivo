@@ -28,8 +28,8 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       <div className="animate-fade-in-up">
-        <h1 className="text-3xl font-bold text-purple-800">Mi Cultivo</h1>
-        <p className="text-purple-500/80 mt-1 font-medium">
+        <h1 className="text-3xl font-bold text-purple-800 dark:text-purple-200">Mi Cultivo</h1>
+        <p className="text-purple-500/80 dark:text-purple-400/80 mt-1 font-medium">
           Resumen de tu jardín casero
         </p>
       </div>
@@ -41,11 +41,11 @@ export default async function DashboardPage() {
               Plantas activas
             </CardTitle>
             <div className="icon-container">
-              <Sprout className="h-5 w-5 text-purple-600" />
+              <Sprout className="h-5 w-5 text-purple-600 dark:text-purple-300" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-4xl font-bold text-purple-700">
+            <div className="text-4xl font-bold text-purple-700 dark:text-purple-300">
               {activePlants}
             </div>
           </CardContent>
@@ -57,11 +57,11 @@ export default async function DashboardPage() {
               Eventos esta semana
             </CardTitle>
             <div className="icon-container">
-              <Activity className="h-5 w-5 text-purple-600" />
+              <Activity className="h-5 w-5 text-purple-600 dark:text-purple-300" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-4xl font-bold text-purple-700">
+            <div className="text-4xl font-bold text-purple-700 dark:text-purple-300">
               {eventsThisWeek}
             </div>
           </CardContent>
@@ -73,7 +73,7 @@ export default async function DashboardPage() {
               Acciones
             </CardTitle>
             <div className="icon-container">
-              <Calendar className="h-5 w-5 text-purple-600" />
+              <Calendar className="h-5 w-5 text-purple-600 dark:text-purple-300" />
             </div>
           </CardHeader>
           <CardContent>
@@ -93,13 +93,13 @@ export default async function DashboardPage() {
 
       <Card className="animate-fade-in-up animation-delay-300">
         <CardHeader>
-          <CardTitle className="text-lg text-purple-800">Actividad reciente</CardTitle>
+          <CardTitle className="text-lg text-purple-800 dark:text-purple-200">Actividad reciente</CardTitle>
         </CardHeader>
         <CardContent>
           {recentEvents.length === 0 ? (
             <div className="text-center py-8">
               <div className="icon-container mx-auto mb-3">
-                <Activity className="h-5 w-5 text-purple-600" />
+                <Activity className="h-5 w-5 text-purple-600 dark:text-purple-300" />
               </div>
               <p className="text-muted-foreground text-sm">
                 No hay eventos registrados aún.
@@ -110,7 +110,7 @@ export default async function DashboardPage() {
               {recentEvents.map((event) => (
                 <div
                   key={event.id}
-                  className="flex items-center gap-3 text-sm p-2.5 rounded-xl hover:bg-purple-50/60 transition-colors duration-200"
+                  className="flex items-center gap-3 text-sm p-2.5 rounded-xl hover:bg-purple-50/60 dark:hover:bg-purple-900/30 transition-colors duration-200"
                 >
                   <Badge
                     className={`${getEventTypeColor(event.type)} text-white text-xs`}

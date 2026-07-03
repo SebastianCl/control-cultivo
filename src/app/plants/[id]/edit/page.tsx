@@ -81,7 +81,7 @@ export default function EditPlantPage() {
   if (fetching) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-purple-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-purple-500 dark:text-purple-400" />
       </div>
     );
   }
@@ -94,9 +94,9 @@ export default function EditPlantPage() {
         <CardHeader className="pb-2">
           <div className="flex items-center gap-3">
             <div className="icon-container">
-              <Sprout className="h-5 w-5 text-purple-600" />
+              <Sprout className="h-5 w-5 text-purple-600 dark:text-purple-300" />
             </div>
-            <CardTitle className="text-2xl font-bold text-purple-800">
+            <CardTitle className="text-2xl font-bold text-purple-800 dark:text-purple-200">
               Editar Planta
             </CardTitle>
           </div>
@@ -105,7 +105,7 @@ export default function EditPlantPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="name" className="flex items-center gap-2">
-                <Sprout className="h-3.5 w-3.5 text-purple-500" />
+                <Sprout className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Nombre *
               </Label>
               <Input
@@ -119,7 +119,7 @@ export default function EditPlantPage() {
 
             <div className="space-y-2">
               <Label htmlFor="variety" className="flex items-center gap-2">
-                <Tag className="h-3.5 w-3.5 text-purple-500" />
+                <Tag className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Variedad
               </Label>
               <Input
@@ -132,7 +132,7 @@ export default function EditPlantPage() {
 
             <div className="space-y-2">
               <Label htmlFor="plantedAt" className="flex items-center gap-2">
-                <CalendarDays className="h-3.5 w-3.5 text-purple-500" />
+                <CalendarDays className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Fecha de plantación *
               </Label>
               <Input
@@ -148,7 +148,7 @@ export default function EditPlantPage() {
 
             <div className="space-y-2">
               <Label htmlFor="status" className="flex items-center gap-2">
-                <Sprout className="h-3.5 w-3.5 text-purple-500" />
+                <Sprout className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Estado
               </Label>
               <Select name="status" defaultValue={plant.status}>
@@ -164,7 +164,7 @@ export default function EditPlantPage() {
 
             <div className="space-y-2">
               <Label htmlFor="notes" className="flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 text-purple-500" />
+                <FileText className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" />
                 Notas
               </Label>
               <Textarea
