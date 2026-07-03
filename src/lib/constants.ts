@@ -38,14 +38,14 @@ export function getEventTypeLabel(type: string): string {
 export function getEventTypeColor(type: string): string {
   const colors: Record<string, string> = {
     WATERING: "bg-blue-500",
-    FERTILIZING: "bg-amber-600",
+    FERTILIZING: "bg-amber-500",
     REPOTTING: "bg-orange-500",
     PRUNING: "bg-lime-600",
-    TREATMENT: "bg-purple-500",
+    TREATMENT: "bg-violet-500",
     STATE_CHANGE: "bg-indigo-500",
     OBSERVATION: "bg-slate-500",
-    PROBLEM: "bg-red-500",
-    GROWTH: "bg-green-500",
+    PROBLEM: "bg-rose-500",
+    GROWTH: "bg-emerald-500",
     FLOWERING: "bg-pink-500",
     HARVEST: "bg-yellow-500",
   };

@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { CalendarClock, FileText, ImageIcon, ListChecks, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EVENT_TYPES } from "@/lib/constants";
 
 export default function NewEventPage() {
@@ -68,81 +70,106 @@ export default function NewEventPage() {
   }
 
   return (
-    <div className="max-w-lg mx-auto space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-green-800">Nuevo Evento</h1>
-        {plantName && (
-          <p className="text-muted-foreground text-sm">Planta: {plantName}</p>
-        )}
-      </div>
+    <div className="max-w-lg mx-auto animate-fade-in-up">
+      <Card className="glass-strong">
+        <CardHeader className="pb-2">
+          <div className="flex items-center gap-3">
+            <div className="icon-container">
+              <Sprout className="h-5 w-5 text-purple-600" />
+            </div>
+            <div>
+              <CardTitle className="text-2xl font-bold text-purple-800">
+                Nuevo Evento
+              </CardTitle>
+              {plantName && (
+                <p className="text-muted-foreground text-sm mt-0.5">
+                  Planta: {plantName}
+                </p>
+              )}
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="space-y-2">
+              <Label htmlFor="type" className="flex items-center gap-2">
+                <ListChecks className="h-3.5 w-3.5 text-purple-500" />
+                Tipo de evento *
+              </Label>
+              <select
+                id="type"
+                name="type"
+                required
+                className="flex h-10 w-full rounded-xl border border-purple-200/60 bg-white/60 backdrop-blur-sm px-3 py-2 text-sm transition-all duration-200 outline-none focus-visible:border-purple-400 focus-visible:ring-3 focus-visible:ring-purple-500/20"
+              >
+                <option value="">Seleccionar...</option>
+                {EVENT_TYPES.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="type">Tipo de evento *</Label>
-          <select
-            id="type"
-            name="type"
-            required
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <option value="">Seleccionar...</option>
-            {EVENT_TYPES.map((t) => (
-              <option key={t.value} value={t.value}>
-                {t.label}
-              </option>
-            ))}
-          </select>
-        </div>
+            <div className="space-y-2">
+              <Label htmlFor="description" className="flex items-center gap-2">
+                <FileText className="h-3.5 w-3.5 text-purple-500" />
+                Descripción
+              </Label>
+              <Textarea
+                id="description"
+                name="description"
+                placeholder="Detalles del evento..."
+                rows={3}
+              />
+            </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="description">Descripción</Label>
-          <Textarea
-            id="description"
-            name="description"
-            placeholder="Detalles del evento..."
-            rows={3}
-          />
-        </div>
+            <div className="space-y-2">
+              <Label htmlFor="occurredAt" className="flex items-center gap-2">
+                <CalendarClock className="h-3.5 w-3.5 text-purple-500" />
+                Fecha y hora *
+              </Label>
+              <Input
+                id="occurredAt"
+                name="occurredAt"
+                type="datetime-local"
+                required
+                defaultValue={nowLocal()}
+              />
+            </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="occurredAt">Fecha y hora *</Label>
-          <Input
-            id="occurredAt"
-            name="occurredAt"
-            type="datetime-local"
-            required
-            defaultValue={nowLocal()}
-          />
-        </div>
+            <div className="space-y-2">
+              <Label htmlFor="images" className="flex items-center gap-2">
+                <ImageIcon className="h-3.5 w-3.5 text-purple-500" />
+                Imágenes
+              </Label>
+              <Input
+                id="images"
+                name="images"
+                type="file"
+                multiple
+                accept="image/*"
+              />
+            </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="images">Imágenes</Label>
-          <Input
-            id="images"
-            name="images"
-            type="file"
-            multiple
-            accept="image/*"
-          />
-        </div>
-
-        <div className="flex gap-2">
-          <Button
-            type="submit"
-            disabled={loading}
-            className="bg-green-600 hover:bg-green-700"
-          >
-            {loading ? "Guardando..." : "Registrar evento"}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => router.back()}
-          >
-            Cancelar
-          </Button>
-        </div>
-      </form>
+            <div className="flex gap-3 pt-2">
+              <Button
+                type="submit"
+                disabled={loading}
+              >
+                {loading ? "Guardando..." : "Registrar evento"}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => router.back()}
+              >
+                Cancelar
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }
