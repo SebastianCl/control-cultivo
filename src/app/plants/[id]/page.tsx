@@ -15,6 +15,8 @@ import {
   EVENT_TYPES,
   getEventTypeLabel,
   getEventTypeColor,
+  getEventTypeHexColor,
+  getEventTypeIcon,
 } from "@/lib/constants";
 
 export default async function PlantDetailPage({
@@ -143,11 +145,32 @@ export default async function PlantDetailPage({
 
                   <Card className="group-hover:shadow-lg group-hover:border-purple-200 dark:group-hover:border-purple-700 transition-all duration-200">
                     <CardContent className="py-4 flex flex-col sm:flex-row sm:items-start gap-3">
-                      <Badge
-                        className={`${getEventTypeColor(event.type)} text-white text-xs w-fit`}
-                      >
-                        {getEventTypeLabel(event.type)}
-                      </Badge>
+                      {(() => {
+                        const EventIcon = getEventTypeIcon(event.type);
+                        const hexColor = getEventTypeHexColor(event.type);
+                        return (
+                          <div className="flex items-center gap-2">
+                            <div
+                              className="event-icon-badge"
+                              style={{
+                                background: `${hexColor}18`,
+                                boxShadow: `0 0 12px ${hexColor}20`,
+                              }}
+                            >
+                              <EventIcon
+                                className="h-4 w-4"
+                                style={{ color: hexColor }}
+                                strokeWidth={1.8}
+                              />
+                            </div>
+                            <Badge
+                              className={`${getEventTypeColor(event.type)} text-white text-xs w-fit`}
+                            >
+                              {getEventTypeLabel(event.type)}
+                            </Badge>
+                          </div>
+                        );
+                      })()}
                       <div className="flex-1 space-y-1">
                         {event.description && (
                           <p className="text-sm">{event.description}</p>

@@ -76,7 +76,7 @@ export default function NewEventPage() {
         <CardHeader className="pb-2">
           <div className="flex items-center gap-3">
             <div className="icon-container">
-              <Sprout className="h-5 w-5 text-purple-600 dark:text-purple-300" />
+              <Sprout className="h-5 w-5 text-purple-500 dark:text-purple-300" strokeWidth={1.8} />
             </div>
             <div>
               <CardTitle className="text-2xl font-bold text-purple-800 dark:text-purple-200">

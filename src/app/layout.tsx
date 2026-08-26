@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import Link from "next/link";
-import { Leaf } from "lucide-react";
+import { Leaf, Sprout } from "lucide-react";
 import ThemeToggle from "@/components/theme-toggle";
 import "./globals.css";
 
@@ -40,8 +40,9 @@ export default function RootLayout({
             </Link>
             <Link
               href="/plants"
-              className="text-sm font-medium text-muted-foreground hover:text-purple-600 dark:hover:text-purple-400 transition-colors px-3 py-1.5 rounded-lg hover:bg-purple-100/60 dark:hover:bg-purple-900/30"
+              className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-purple-600 dark:hover:text-purple-400 transition-colors px-3 py-1.5 rounded-lg hover:bg-purple-100/60 dark:hover:bg-purple-900/30"
             >
+              <Sprout className="h-4 w-4" />
               Plantas
             </Link>
             <div className="ml-auto">

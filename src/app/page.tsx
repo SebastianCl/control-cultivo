@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sprout, Calendar, Activity, ArrowRight } from "lucide-react";
+import { Sprout, Calendar, Zap, ArrowRight } from "lucide-react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import prisma from "@/lib/prisma";
@@ -7,7 +7,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { getEventTypeLabel, getEventTypeColor } from "@/lib/constants";
+import {
+  getEventTypeLabel,
+  getEventTypeColor,
+  getEventTypeHexColor,
+  getEventTypeIcon,
+} from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -35,53 +40,56 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid gap-5 md:grid-cols-3">
-        <Card className="hover:shadow-xl hover:scale-[1.02] animate-fade-in-up">
+        {/* Plantas activas */}
+        <Card className="card-hover-lift hover:shadow-xl animate-fade-in-up">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Plantas activas
             </CardTitle>
             <div className="icon-container">
-              <Sprout className="h-5 w-5 text-purple-600 dark:text-purple-300" />
+              <Sprout className="h-5 w-5 text-purple-500 dark:text-purple-300" strokeWidth={1.8} />
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-2">
             <div className="text-4xl font-bold text-purple-700 dark:text-purple-300">
               {activePlants}
             </div>
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-xl hover:scale-[1.02] animate-fade-in-up animation-delay-100">
+        {/* Eventos esta semana */}
+        <Card className="card-hover-lift hover:shadow-xl animate-fade-in-up animation-delay-100">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Eventos esta semana
             </CardTitle>
             <div className="icon-container">
-              <Activity className="h-5 w-5 text-purple-600 dark:text-purple-300" />
+              <Calendar className="h-5 w-5 text-purple-500 dark:text-purple-300" strokeWidth={1.8} />
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-2">
             <div className="text-4xl font-bold text-purple-700 dark:text-purple-300">
               {eventsThisWeek}
             </div>
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-xl hover:scale-[1.02] animate-fade-in-up animation-delay-200">
+        {/* Acciones */}
+        <Card className="card-hover-lift hover:shadow-xl animate-fade-in-up animation-delay-200">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Acciones
             </CardTitle>
             <div className="icon-container">
-              <Calendar className="h-5 w-5 text-purple-600 dark:text-purple-300" />
+              <Zap className="h-5 w-5 text-purple-500 dark:text-purple-300" strokeWidth={1.8} />
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-2">
             <Link
               href="/plants"
               className={cn(
                 buttonVariants({ size: "sm" }),
-                "gap-2"
+                "gap-2 btn-glow-hover"
               )}
             >
               Ver plantas
@@ -91,6 +99,7 @@ export default async function DashboardPage() {
         </Card>
       </div>
 
+      {/* Actividad reciente */}
       <Card className="animate-fade-in-up animation-delay-300">
         <CardHeader>
           <CardTitle className="text-lg text-purple-800 dark:text-purple-200">Actividad reciente</CardTitle>
@@ -99,35 +108,53 @@ export default async function DashboardPage() {
           {recentEvents.length === 0 ? (
             <div className="text-center py-8">
               <div className="icon-container mx-auto mb-3">
-                <Activity className="h-5 w-5 text-purple-600 dark:text-purple-300" />
+                <Calendar className="h-5 w-5 text-purple-500 dark:text-purple-300" strokeWidth={1.8} />
               </div>
               <p className="text-muted-foreground text-sm">
                 No hay eventos registrados aún.
               </p>
             </div>
           ) : (
-            <div className="space-y-2">
-              {recentEvents.map((event) => (
-                <div
-                  key={event.id}
-                  className="flex items-center gap-3 text-sm p-2.5 rounded-xl hover:bg-purple-50/60 dark:hover:bg-purple-900/30 transition-colors duration-200"
-                >
-                  <Badge
-                    className={`${getEventTypeColor(event.type)} text-white text-xs`}
+            <div className="space-y-1">
+              {recentEvents.map((event) => {
+                const EventIcon = getEventTypeIcon(event.type);
+                const hexColor = getEventTypeHexColor(event.type);
+                return (
+                  <div
+                    key={event.id}
+                    className="event-row flex items-center gap-3 text-sm p-3 rounded-xl"
                   >
-                    {getEventTypeLabel(event.type)}
-                  </Badge>
-                  <span className="font-medium text-foreground">{event.plant.name}</span>
-                  {event.description && (
-                    <span className="text-muted-foreground truncate max-w-[200px]">
-                      {event.description}
+                    {/* Colored event icon badge */}
+                    <div
+                      className="event-icon-badge"
+                      style={{
+                        background: `${hexColor}18`,
+                        boxShadow: `0 0 12px ${hexColor}20`,
+                      }}
+                    >
+                      <EventIcon
+                        className="h-4 w-4"
+                        style={{ color: hexColor }}
+                        strokeWidth={1.8}
+                      />
+                    </div>
+                    <Badge
+                      className={`${getEventTypeColor(event.type)} text-white text-xs`}
+                    >
+                      {getEventTypeLabel(event.type)}
+                    </Badge>
+                    <span className="font-medium text-foreground">{event.plant.name}</span>
+                    {event.description && (
+                      <span className="text-muted-foreground truncate max-w-[200px]">
+                        {event.description}
+                      </span>
+                    )}
+                    <span className="text-muted-foreground ml-auto whitespace-nowrap text-xs">
+                      {format(event.occurredAt, "dd MMM", { locale: es })}
                     </span>
-                  )}
-                  <span className="text-muted-foreground ml-auto whitespace-nowrap text-xs">
-                    {format(event.occurredAt, "dd MMM", { locale: es })}
-                  </span>
-                </div>
-              ))}
+                  </div>
+                );
+              })}
             </div>
           )}
         </CardContent>

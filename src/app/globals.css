@@ -191,7 +191,7 @@
     0 2px 8px oklch(0 0 0 / 15%);
 }
 
-/* ── Icon containers (reference style) ── */
+/* ── Icon containers (neon glow style) ── */
 @layer utilities {
   .icon-container {
     display: flex;
@@ -200,8 +200,13 @@
     width: 3rem;
     height: 3rem;
     border-radius: 0.875rem;
-    background: linear-gradient(135deg, oklch(0.90 0.06 280), oklch(0.85 0.08 280));
-    box-shadow: 0 2px 8px oklch(0.55 0.18 280 / 12%);
+    background: rgba(157, 78, 221, 0.10);
+    box-shadow: 0 0 18px rgba(157, 78, 221, 0.12);
+    transition: all 0.25s ease;
+  }
+  .icon-container:hover {
+    background: rgba(157, 78, 221, 0.18);
+    box-shadow: 0 0 24px rgba(157, 78, 221, 0.25);
   }
   .icon-container-sm {
     display: flex;
@@ -210,18 +215,73 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 0.625rem;
-    background: linear-gradient(135deg, oklch(0.92 0.05 280), oklch(0.87 0.07 280));
-    box-shadow: 0 1px 4px oklch(0.55 0.18 280 / 10%);
+    background: rgba(157, 78, 221, 0.10);
+    box-shadow: 0 0 12px rgba(157, 78, 221, 0.10);
+    transition: all 0.25s ease;
+  }
+  .icon-container-sm:hover {
+    background: rgba(157, 78, 221, 0.18);
+    box-shadow: 0 0 18px rgba(157, 78, 221, 0.22);
+  }
+  /* Event icon badge (small, colored per event type) */
+  .event-icon-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
   }
 }
 
 .dark .icon-container {
-  background: linear-gradient(135deg, oklch(0.35 0.08 280), oklch(0.30 0.10 280));
-  box-shadow: 0 2px 8px oklch(0 0 0 / 20%);
+  background: rgba(157, 78, 221, 0.12);
+  box-shadow: 0 0 18px rgba(157, 78, 221, 0.15);
+}
+.dark .icon-container:hover {
+  background: rgba(157, 78, 221, 0.22);
+  box-shadow: 0 0 28px rgba(157, 78, 221, 0.30);
 }
 .dark .icon-container-sm {
-  background: linear-gradient(135deg, oklch(0.35 0.07 280), oklch(0.30 0.09 280));
-  box-shadow: 0 1px 4px oklch(0 0 0 / 15%);
+  background: rgba(157, 78, 221, 0.12);
+  box-shadow: 0 0 12px rgba(157, 78, 221, 0.12);
+}
+.dark .icon-container-sm:hover {
+  background: rgba(157, 78, 221, 0.20);
+  box-shadow: 0 0 20px rgba(157, 78, 221, 0.25);
+}
+
+/* ── Microinteractions ── */
+@layer utilities {
+  .card-hover-lift {
+    transition: all 0.25s ease;
+  }
+  .card-hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .btn-glow-hover {
+    transition: all 0.25s ease;
+  }
+  .btn-glow-hover:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+  }
+}
+
+/* ── Event row hover ── */
+@layer utilities {
+  .event-row {
+    transition: all 0.2s ease;
+  }
+  .event-row:hover {
+    background: rgba(157, 78, 221, 0.06);
+  }
+}
+.dark .event-row:hover {
+  background: rgba(157, 78, 221, 0.12);
 }
 
 @layer base {

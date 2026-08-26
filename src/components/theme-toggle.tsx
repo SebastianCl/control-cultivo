@@ -38,9 +38,9 @@ export default function ThemeToggle() {
       size="icon-sm"
       onClick={toggle}
       aria-label={dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      className="text-muted-foreground hover:text-foreground"
+      className="text-purple-500 hover:text-purple-400 dark:text-purple-300 dark:hover:text-purple-200 hover:bg-purple-100/40 dark:hover:bg-purple-900/30"
     >
-      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {dark ? <Sun className="h-4 w-4" strokeWidth={1.8} /> : <Moon className="h-4 w-4" strokeWidth={1.8} />}
     </Button>
   );
 }
